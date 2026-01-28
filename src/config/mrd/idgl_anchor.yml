@@ -95,7 +95,7 @@ no_gnn: False
 
 random_seed: 1234
 shuffle: True # Whether to shuffle the examples during training
-max_epochs: 5
+max_epochs: 1000
 patience: 10
 verbose: -1
 print_every_epochs: 1 # Print every X epochs
