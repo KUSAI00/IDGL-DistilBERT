@@ -31,10 +31,8 @@ class DistilBertEmbeddings(torch.nn.Module):
     def __init__(self, model_name='distilbert-base-uncased', freeze=True):
         super(DistilBertEmbeddings, self).__init__()
         self.model = DistilBertModel.from_pretrained(model_name)
-        if freeze:
-            for param in self.model.parameters():
-                param.requires_grad = False
-        
+        for param in self.model.parameters():
+            param.requires_grad = False
     def forward(self, input_ids, attention_mask=None):
         # Return static embeddings
         return self.model.embeddings.word_embeddings(input_ids)
@@ -44,8 +42,6 @@ class DistilBertEmbeddings(torch.nn.Module):
             if attention_mask is None:
                 attention_mask = (input_ids != 0).long() # Assuming 0 is padding
             outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
-        elif inputs_embeds is not None:
-             outputs = self.model(inputs_embeds=inputs_embeds, attention_mask=attention_mask)
         else:
             raise ValueError("Either input_ids or inputs_embeds must be provided")
 

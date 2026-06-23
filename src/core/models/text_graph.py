@@ -115,7 +115,7 @@ class TextGraphRegression(nn.Module):
         # Shape: [batch_size, hidden_size]
         if self.config.get('use_distilbert', False):
             context_mask = create_mask(context_lens, context.size(-1), device=self.device)
-            context_vec = self.word_embed.get_contextual_embeddings(inputs_embeds=raw_context_vec, attention_mask=context_mask)
+            context_vec = self.word_embed.get_contextual_embeddings(input_ids=context, attention_mask=context_mask)
             context_vec = self.bert_projection(context_vec)
             context_vec = context_vec[:, 0, :]
         else:
@@ -171,7 +171,7 @@ class TextGraphRegression(nn.Module):
 
         # Shape: [batch_size, max_length, hidden_size]
         if self.config.get('use_distilbert', False):
-            context_vec = self.word_embed.get_contextual_embeddings(inputs_embeds=raw_context_vec, attention_mask=context_mask)
+            context_vec = self.word_embed.get_contextual_embeddings(input_ids=context, attention_mask=context_mask)
             context_vec = self.bert_projection(context_vec)
         else:
             context_vec = self.ctx_rnn_encoder(raw_context_vec, context_lens)[0].transpose(0, 1)
@@ -299,7 +299,7 @@ class TextGraphClf(nn.Module):
         # Shape: [batch_size, hidden_size]
         if self.config.get('use_distilbert', False):
             context_mask = create_mask(context_lens, context.size(-1), device=self.device)
-            context_vec = self.word_embed.get_contextual_embeddings(inputs_embeds=raw_context_vec, attention_mask=context_mask)
+            context_vec = self.word_embed.get_contextual_embeddings(input_ids=context, attention_mask=context_mask)
             context_vec = self.bert_projection(context_vec)
             context_vec = context_vec[:, 0, :]
         else:
@@ -357,7 +357,7 @@ class TextGraphClf(nn.Module):
 
         # Shape: [batch_size, max_length, hidden_size]
         if self.config.get('use_distilbert', False):
-            context_vec = self.word_embed.get_contextual_embeddings(inputs_embeds=raw_context_vec, attention_mask=context_mask)
+            context_vec = self.word_embed.get_contextual_embeddings(input_ids=context, attention_mask=context_mask)
             context_vec = self.bert_projection(context_vec)
         else:
             context_vec = self.ctx_rnn_encoder(raw_context_vec, context_lens)[0].transpose(0, 1)

@@ -91,7 +91,7 @@ class Model(object):
         if self.config['data_type'] == 'text':
             if self.config.get('use_distilbert', False):
                 from .utils.bert_utils import DistilBertEmbeddings
-                w_embedding = DistilBertEmbeddings()
+                w_embedding = DistilBertEmbeddings(freeze=self.config.get('fix_vocab_embed', True))
             else:
                 w_embedding = self._init_embedding(len(self.vocab_model.word_vocab), self.config['word_embed_dim'])
             self.network = self.net_module(self.config, w_embedding, self.vocab_model.word_vocab)
@@ -110,7 +110,7 @@ class Model(object):
         if self.config['data_type'] == 'text':
             if self.config.get('use_distilbert', False):
                 from .utils.bert_utils import DistilBertEmbeddings
-                w_embedding = DistilBertEmbeddings()
+                w_embedding = DistilBertEmbeddings(freeze=self.config.get('fix_vocab_embed', True))
             else:
                 w_embedding = self._init_embedding(len(self.vocab_model.word_vocab), self.config['word_embed_dim'],
                                                pretrained_vecs=self.vocab_model.word_vocab.embeddings)
@@ -120,6 +120,25 @@ class Model(object):
 
     def _init_optimizer(self):
         parameters = [p for p in self.network.parameters() if p.requires_grad]
+
+        if self.config.get('bert_learning_rate', None) and (self.config.get('use_distilbert', False) or self.config.get('use_bert', False)):
+            bert_params = []
+            rest_params = []
+            for name, p in self.network.named_parameters():
+                if not p.requires_grad:
+                    continue
+                if 'word_embed' in name:
+                    bert_params.append(p)
+                else:
+                    rest_params.append(p)
+
+            if bert_params:
+                parameters = [
+                    {'params': rest_params},
+                    {'params': bert_params, 'lr': self.config['bert_learning_rate']}
+                ]
+                print('[ Using separate LR: {} for BERT, {} for rest ]'.format(self.config['bert_learning_rate'], self.config['learning_rate']))
+
         if self.config['optimizer'] == 'sgd':
             self.optimizer = optim.SGD(parameters, self.config['learning_rate'],
                                        momentum=self.config['momentum'],

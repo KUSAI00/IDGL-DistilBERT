@@ -83,7 +83,7 @@ eps_adj: 1e-2 # 1e-2!
 # Text data only
 batch_size: 16 # 16
 data_split_ratio: '0.7,0.3' # train/dev split
-fix_vocab_embed: True
+fix_vocab_embed: False
 word_embed_dim: 300
 top_word_vocab: 10000
 min_word_freq: 10

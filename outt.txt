@@ -1,0 +1,322 @@
+<> <> Timer [Train] <> <> Interval [Training Epoch 1]: 0h 00m 55s <> <>
+Training Epoch 1 -- Loss: 0.74992 | NLOSS = -0.74985 | R2 = -0.11019
+
+>>> Validation Epoch: [1 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 1]: 0h 00m 14s <> <>
+Validation Epoch 1 -- Loss: 0.54692 | NLOSS = -0.54646 | R2 = -0.05106
+ Dev score: 0.02917
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.54646
+R2 = 0.02917
+
+
+>>> Train Epoch: [2 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 2]: 0h 01m 00s <> <>
+Training Epoch 2 -- Loss: 0.75366 | NLOSS = -0.75356 | R2 = -0.08330
+
+>>> Validation Epoch: [2 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 2]: 0h 00m 16s <> <>
+Validation Epoch 2 -- Loss: 0.54114 | NLOSS = -0.54067 | R2 = -0.05798
+ Dev score: 0.02814
+
+>>> Train Epoch: [3 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 3]: 0h 01m 08s <> <>
+Training Epoch 3 -- Loss: 0.76652 | NLOSS = -0.76645 | R2 = -0.06611
+
+>>> Validation Epoch: [3 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 3]: 0h 00m 20s <> <>
+Validation Epoch 3 -- Loss: 0.52136 | NLOSS = -0.52073 | R2 = -0.14909
+ Dev score: -0.04840
+
+>>> Train Epoch: [4 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 4]: 0h 01m 13s <> <>
+Training Epoch 4 -- Loss: 0.76208 | NLOSS = -0.76201 | R2 = -0.06085
+
+>>> Validation Epoch: [4 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 4]: 0h 00m 20s <> <>
+Validation Epoch 4 -- Loss: 0.51929 | NLOSS = -0.51870 | R2 = -0.06768
+ Dev score: 0.02185
+
+>>> Train Epoch: [5 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 5]: 0h 01m 10s <> <>
+Training Epoch 5 -- Loss: 0.75898 | NLOSS = -0.75893 | R2 = -0.05590
+
+>>> Validation Epoch: [5 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 5]: 0h 00m 19s <> <>
+Validation Epoch 5 -- Loss: 0.51454 | NLOSS = -0.51407 | R2 = 0.05975
+ Dev score: 0.12988
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.51407
+R2 = 0.12988
+
+
+>>> Train Epoch: [6 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 6]: 0h 01m 06s <> <>
+Training Epoch 6 -- Loss: 0.77779 | NLOSS = -0.77772 | R2 = -0.06038
+
+>>> Validation Epoch: [6 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 6]: 0h 00m 19s <> <>
+Validation Epoch 6 -- Loss: 0.52470 | NLOSS = -0.52421 | R2 = 0.05829
+ Dev score: 0.12695
+
+>>> Train Epoch: [7 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 7]: 0h 01m 08s <> <>
+Training Epoch 7 -- Loss: 0.77494 | NLOSS = -0.77486 | R2 = -0.04052
+
+>>> Validation Epoch: [7 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 7]: 0h 00m 19s <> <>
+Validation Epoch 7 -- Loss: 0.51131 | NLOSS = -0.51084 | R2 = 0.02748
+ Dev score: 0.10392
+
+>>> Train Epoch: [8 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 8]: 0h 01m 07s <> <>
+Training Epoch 8 -- Loss: 0.76872 | NLOSS = -0.76865 | R2 = -0.03030
+
+>>> Validation Epoch: [8 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 8]: 0h 00m 19s <> <>
+Validation Epoch 8 -- Loss: 0.50418 | NLOSS = -0.50375 | R2 = 0.15456
+ Dev score: 0.21498
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.50375
+R2 = 0.21498
+
+
+>>> Train Epoch: [9 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 9]: 0h 01m 08s <> <>
+Training Epoch 9 -- Loss: 0.76263 | NLOSS = -0.76258 | R2 = -0.03756
+
+>>> Validation Epoch: [9 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 9]: 0h 00m 19s <> <>
+Validation Epoch 9 -- Loss: 0.51504 | NLOSS = -0.51468 | R2 = 0.19380
+ Dev score: 0.24357
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.51468
+R2 = 0.24357
+
+
+>>> Train Epoch: [10 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 10]: 0h 01m 08s <> <>
+Training Epoch 10 -- Loss: 0.77519 | NLOSS = -0.77510 | R2 = -0.03590
+
+>>> Validation Epoch: [10 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 10]: 0h 00m 20s <> <>
+Validation Epoch 10 -- Loss: 0.49336 | NLOSS = -0.49284 | R2 = 0.06430
+ Dev score: 0.13841
+
+>>> Train Epoch: [11 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 11]: 0h 01m 11s <> <>
+Training Epoch 11 -- Loss: 0.76116 | NLOSS = -0.76103 | R2 = -0.04509
+
+>>> Validation Epoch: [11 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 11]: 0h 00m 19s <> <>
+Validation Epoch 11 -- Loss: 0.46919 | NLOSS = -0.46866 | R2 = 0.15486
+ Dev score: 0.21280
+
+>>> Train Epoch: [12 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 12]: 0h 01m 11s <> <>
+Training Epoch 12 -- Loss: 0.76952 | NLOSS = -0.76942 | R2 = -0.02552
+
+>>> Validation Epoch: [12 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 12]: 0h 00m 20s <> <>
+Validation Epoch 12 -- Loss: 0.48420 | NLOSS = -0.48366 | R2 = 0.14138
+ Dev score: 0.20226
+
+>>> Train Epoch: [13 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 13]: 0h 01m 11s <> <>
+Training Epoch 13 -- Loss: 0.77467 | NLOSS = -0.77461 | R2 = -0.03704
+
+>>> Validation Epoch: [13 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 13]: 0h 00m 19s <> <>
+Validation Epoch 13 -- Loss: 0.51509 | NLOSS = -0.51471 | R2 = 0.18835
+ Dev score: 0.23879
+
+>>> Train Epoch: [14 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 14]: 0h 01m 09s <> <>
+Training Epoch 14 -- Loss: 0.78410 | NLOSS = -0.78397 | R2 = -0.03426
+
+>>> Validation Epoch: [14 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 14]: 0h 00m 17s <> <>
+Validation Epoch 14 -- Loss: 0.50529 | NLOSS = -0.50490 | R2 = 0.16502
+ Dev score: 0.22805
+
+>>> Train Epoch: [15 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 15]: 0h 01m 07s <> <>
+Training Epoch 15 -- Loss: 0.78424 | NLOSS = -0.78417 | R2 = -0.03756
+
+>>> Validation Epoch: [15 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 15]: 0h 00m 17s <> <>
+Validation Epoch 15 -- Loss: 0.51600 | NLOSS = -0.51565 | R2 = 0.20496
+ Dev score: 0.25630
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.51565
+R2 = 0.25630
+
+
+>>> Train Epoch: [16 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 16]: 0h 01m 08s <> <>
+Training Epoch 16 -- Loss: 0.77173 | NLOSS = -0.77164 | R2 = -0.01403
+
+>>> Validation Epoch: [16 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 16]: 0h 00m 17s <> <>
+Validation Epoch 16 -- Loss: 0.48741 | NLOSS = -0.48690 | R2 = 0.09391
+ Dev score: 0.16766
+
+>>> Train Epoch: [17 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 17]: 0h 01m 07s <> <>
+Training Epoch 17 -- Loss: 0.78452 | NLOSS = -0.78441 | R2 = -0.05078
+
+>>> Validation Epoch: [17 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 17]: 0h 00m 18s <> <>
+Validation Epoch 17 -- Loss: 0.49584 | NLOSS = -0.49539 | R2 = 0.16328
+ Dev score: 0.22370
+
+>>> Train Epoch: [18 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 18]: 0h 01m 05s <> <>
+Training Epoch 18 -- Loss: 0.77980 | NLOSS = -0.77964 | R2 = -0.01776
+
+>>> Validation Epoch: [18 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 18]: 0h 00m 17s <> <>
+Validation Epoch 18 -- Loss: 0.51257 | NLOSS = -0.51229 | R2 = 0.23698
+ Dev score: 0.28584
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.51229
+R2 = 0.28584
+
+
+>>> Train Epoch: [19 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 19]: 0h 01m 05s <> <>
+Training Epoch 19 -- Loss: 0.77476 | NLOSS = -0.77467 | R2 = -0.01513
+
+>>> Validation Epoch: [19 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 19]: 0h 00m 17s <> <>
+Validation Epoch 19 -- Loss: 0.49333 | NLOSS = -0.49303 | R2 = 0.27124
+ Dev score: 0.31773
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.49303
+R2 = 0.31773
+
+
+>>> Train Epoch: [20 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 20]: 0h 01m 05s <> <>
+Training Epoch 20 -- Loss: 0.78097 | NLOSS = -0.78081 | R2 = -0.02001
+
+>>> Validation Epoch: [20 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 20]: 0h 00m 17s <> <>
+Validation Epoch 20 -- Loss: 0.49701 | NLOSS = -0.49672 | R2 = 0.24656
+ Dev score: 0.29488
+
+>>> Train Epoch: [21 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 21]: 0h 01m 05s <> <>
+Training Epoch 21 -- Loss: 0.75507 | NLOSS = -0.75500 | R2 = -0.01109
+
+>>> Validation Epoch: [21 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 21]: 0h 00m 18s <> <>
+Validation Epoch 21 -- Loss: 0.45391 | NLOSS = -0.45335 | R2 = 0.21924
+ Dev score: 0.27407
+
+>>> Train Epoch: [22 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 22]: 0h 01m 05s <> <>
+Training Epoch 22 -- Loss: 0.75019 | NLOSS = -0.75009 | R2 = -0.04026
+
+>>> Validation Epoch: [22 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 22]: 0h 00m 17s <> <>
+Validation Epoch 22 -- Loss: 0.46779 | NLOSS = -0.46721 | R2 = 0.08452
+ Dev score: 0.15506
+
+>>> Train Epoch: [23 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 23]: 0h 01m 04s <> <>
+Training Epoch 23 -- Loss: 0.76181 | NLOSS = -0.76172 | R2 = -0.02779
+
+>>> Validation Epoch: [23 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 23]: 0h 00m 16s <> <>
+Validation Epoch 23 -- Loss: 0.47848 | NLOSS = -0.47808 | R2 = 0.23600
+ Dev score: 0.28760
+
+>>> Train Epoch: [24 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 24]: 0h 01m 03s <> <>
+Training Epoch 24 -- Loss: 0.76115 | NLOSS = -0.76108 | R2 = -0.01150
+
+>>> Validation Epoch: [24 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 24]: 0h 00m 17s <> <>
+Validation Epoch 24 -- Loss: 0.47170 | NLOSS = -0.47129 | R2 = 0.26235
+ Dev score: 0.31402
+
+>>> Train Epoch: [25 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 25]: 0h 01m 02s <> <>
+Training Epoch 25 -- Loss: 0.74941 | NLOSS = -0.74926 | R2 = 0.00016
+
+>>> Validation Epoch: [25 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 25]: 0h 00m 17s <> <>
+Validation Epoch 25 -- Loss: 0.43873 | NLOSS = -0.43822 | R2 = 0.14724
+ Dev score: 0.21695
+
+>>> Train Epoch: [26 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 26]: 0h 01m 04s <> <>
+Training Epoch 26 -- Loss: 0.74925 | NLOSS = -0.74925 | R2 = -0.02260
+
+>>> Validation Epoch: [26 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 26]: 0h 00m 16s <> <>
+Validation Epoch 26 -- Loss: 0.47221 | NLOSS = -0.47177 | R2 = 0.20679
+ Dev score: 0.26525
+
+>>> Train Epoch: [27 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 27]: 0h 01m 02s <> <>
+Training Epoch 27 -- Loss: 0.77173 | NLOSS = -0.77178 | R2 = -0.00447
+
+>>> Validation Epoch: [27 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 27]: 0h 00m 17s <> <>
+Validation Epoch 27 -- Loss: 0.48994 | NLOSS = -0.48971 | R2 = 0.27407
+ Dev score: 0.31910
+Saved model to ../out/mrd/idgl_anchor
+!!! Updated:
+NLOSS = -0.48971
+R2 = 0.31910
+
+
+>>> Train Epoch: [28 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 28]: 0h 01m 02s <> <>
+Training Epoch 28 -- Loss: 0.75127 | NLOSS = -0.75121 | R2 = 0.00831
+
+>>> Validation Epoch: [28 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 28]: 0h 00m 17s <> <>
+Validation Epoch 28 -- Loss: 0.44315 | NLOSS = -0.44255 | R2 = 0.19225
+ Dev score: 0.25887
+
+>>> Train Epoch: [29 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 29]: 0h 00m 58s <> <>
+Training Epoch 29 -- Loss: 0.75453 | NLOSS = -0.75446 | R2 = 0.01609
+
+>>> Validation Epoch: [29 / 1000]
+<> <> Timer [Train] <> <> Interval [Validation Epoch 29]: 0h 00m 15s <> <>
+Validation Epoch 29 -- Loss: 0.44662 | NLOSS = -0.44614 | R2 = 0.23922
+ Dev score: 0.29526
+
+>>> Train Epoch: [30 / 1000]
+<> <> Timer [Train] <> <> Interval [Training Epoch 30]: 0h 00m 58s <> <>
+Training Epoch 30 -- Loss: 0.75051 | NLOSS = -0.75041 | R2 = 0.01352
+
+>>> Validation Epoch: [30 / 1000]
+Traceback (most recent call last):
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\main.py", line 127, in <module>
+    main(config)
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\main.py", line 24, in main
+    model.train()
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\core\model_handler.py", line 162, in train
+    dev_output, dev_gold = self.run_epoch(self.dev_loader, training=False, verbose=self.config['verbose'],
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\core\model_handler.py", line 1009, in _run_batch_epoch
+    res = self.scalable_batch_IGL_stop(x_batch, step, training=training, out_predictions=out_predictions)
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\core\model_handler.py", line 475, in scalable_batch_IGL_stop
+    raw_context_vec, context_vec, context_mask, init_adj = network.prepare_init_graph(context, context_lens)
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\core\models\text_graph.py", line 167, in prepare_init_graph
+    context_mask = create_mask(context_lens, context.size(-1), device=self.device)
+  File "C:\Users\qusai\OneDrive\Desktop\Big Data Analytics and Text Mining\Project\bigdata310\Newfolder\IDGL-master_no_rnn_more_effecient_fix2\src\core\utils\generic_utils.py", line 50, in create_mask
+    mask[i, :x[i]] = 1
+KeyboardInterrupt
+^C
