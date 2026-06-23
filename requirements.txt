@@ -1,3 +1,4 @@
+#python3.10
 nltk
 numpy
 scipy
@@ -5,3 +6,7 @@ PyYAML
 networkx
 scikit-learn
 argparse
+torch
+dgl
+transformers
+accelerate

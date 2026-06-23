@@ -65,8 +65,11 @@ class GraphAttentionLayer(nn.Module):
 
         self.leakyrelu = nn.LeakyReLU(self.alpha)
 
-    def forward(self, input, adj):
-        h = torch.mm(input, self.W)
+    def forward(self, input, adj, anchor_mp=False, batch_norm=False):
+        if anchor_mp:
+            raise NotImplementedError("GAT does not support anchor_mp=True (scalable_run). Please set scalable_run: False.")
+
+        h = torch.matmul(input, self.W)
         N = h.size()[0]
 
         a_input1 = torch.matmul(h, self.a1)
@@ -75,7 +78,7 @@ class GraphAttentionLayer(nn.Module):
 
         zero_vec = -9e15*torch.ones_like(e)
         attention = torch.where(adj > 0, e, zero_vec)
-        attention = F.softmax(attention, dim=1)
+        attention = F.softmax(attention, dim=-1)
         attention = F.dropout(attention, self.dropout, training=self.training)
         h_prime = torch.matmul(attention, h)
 
@@ -88,24 +91,51 @@ class GraphAttentionLayer(nn.Module):
         return self.__class__.__name__ + ' (' + str(self.in_features) + ' -> ' + str(self.out_features) + ')'
 
 
+class MultiHeadGATLayer(nn.Module):
+    def __init__(self, nfeat, nhid, dropout, alpha, nheads, concat=True):
+        super(MultiHeadGATLayer, self).__init__()
+        self.dropout = dropout
+        self.attentions = nn.ModuleList([GraphAttentionLayer(nfeat, nhid, dropout=dropout, alpha=alpha, concat=concat) for _ in range(nheads)])
+        self.concat = concat
+
+    def forward(self, x, adj, anchor_mp=False, batch_norm=False):
+        if anchor_mp:
+            raise NotImplementedError("GAT does not support anchor_mp=True (scalable_run). Please set scalable_run: False.")
+
+        hs = [att(x, adj) for att in self.attentions]
+        if self.concat:
+            return torch.cat(hs, dim=-1)
+        else:
+            return torch.mean(torch.stack(hs), dim=0)
+
+
 class GAT(nn.Module):
-    def __init__(self, nfeat, nhid, nclass, dropout, alpha, nheads):
+    def __init__(self, nfeat, nhid, nclass, dropout, alpha, nheads, graph_hops=2):
         """Dense version of GAT."""
         super(GAT, self).__init__()
         self.dropout = dropout
 
-        self.attentions = [GraphAttentionLayer(nfeat, nhid, dropout=dropout, alpha=alpha, concat=True) for _ in range(nheads)]
-        for i, attention in enumerate(self.attentions):
-            self.add_module('attention_{}'.format(i), attention)
+        self.graph_encoders = nn.ModuleList()
 
-        self.out_att = GraphAttentionLayer(nhid * nheads, nclass, dropout=dropout, alpha=alpha, concat=False)
+        # Layer 1
+        self.graph_encoders.append(MultiHeadGATLayer(nfeat, nhid, dropout=dropout, alpha=alpha, nheads=nheads, concat=True))
+
+        # Hidden Layers
+        for _ in range(graph_hops - 2):
+            self.graph_encoders.append(MultiHeadGATLayer(nhid * nheads, nhid, dropout=dropout, alpha=alpha, nheads=nheads, concat=True))
+
+        # Final Layer
+        self.graph_encoders.append(GraphAttentionLayer(nhid * nheads, nclass, dropout=dropout, alpha=alpha, concat=False))
+
 
     def forward(self, x, adj):
+        for i, encoder in enumerate(self.graph_encoders[:-1]):
+            x = F.dropout(x, self.dropout, training=self.training)
+            x = encoder(x, adj)
+
         x = F.dropout(x, self.dropout, training=self.training)
-        x = torch.cat([att(x, adj) for att in self.attentions], dim=1)
-        x = F.dropout(x, self.dropout, training=self.training)
-        x = F.elu(self.out_att(x, adj))
-        return x
+        x = self.graph_encoders[-1](x, adj)
+        return F.elu(x)
 
 
 class GCNLayer(nn.Module):

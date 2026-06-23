@@ -70,7 +70,15 @@ class TextGraphRegression(nn.Module):
                                     graph_hops=config.get('graph_hops', 2),
                                     dropout=self.dropout,
                                     batch_norm=config.get('batch_norm', False))
-
+            elif self.graph_module == 'gat':
+                gat_nhead = config.get('gat_nhead', 8)
+                self.encoder = GAT(nfeat=hidden_size,
+                                   nhid=hidden_size // gat_nhead,
+                                   nclass=hidden_size,
+                                   graph_hops=config.get('graph_hops', 2),
+                                   dropout=self.dropout,
+                                   alpha=config.get('gat_alpha', 0.2),
+                                   nheads=gat_nhead)
             else:
                 raise RuntimeError('Unknown graph_module: {}'.format(self.graph_module))
 

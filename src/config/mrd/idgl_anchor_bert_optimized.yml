@@ -19,10 +19,10 @@ seed: 1234
 model_name: 'TextGraphRegression'
 
 # Scalable graph learning
-scalable_run: True
-ratio_anchors: 0.4 # 0.4!
+#scalable_run: True
+#ratio_anchors: 0.4 # 0.4!
 
-
+encoder_residual: False
 hidden_size: 64 # 64!
 
 
@@ -97,7 +97,7 @@ no_gnn: False
 random_seed: 1234
 shuffle: True # Whether to shuffle the examples during training
 max_epochs: 1000
-patience: 5
+patience: 4
 verbose: -1
 print_every_epochs: 1 # Print every X epochs
 

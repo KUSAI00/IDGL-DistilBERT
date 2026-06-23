@@ -348,6 +348,10 @@ class ModelHandler(object):
 
         # BP to update weights
         output = network.encoder.graph_encoders[-1](node_vec, cur_adj)
+
+        if self.config.get('encoder_residual', False):
+            output = output + init_node_vec
+
         output = network.compute_output(output, node_mask=node_mask)
         loss1 = self.model.criterion(output, targets)
         score = self.model.score_func(targets.cpu(), output.detach().cpu())
@@ -404,6 +408,10 @@ class ModelHandler(object):
 
             # BP to update weights
             tmp_output = network.encoder.graph_encoders[-1](node_vec, cur_adj)
+
+            if self.config.get('encoder_residual', False):
+                tmp_output = tmp_output + init_node_vec
+
             tmp_output = network.compute_output(tmp_output, node_mask=node_mask)
             batch_all_outputs.append(tmp_output.unsqueeze(1))
 
@@ -525,6 +533,10 @@ class ModelHandler(object):
         # Compute output via node-anchor-node message passing
         output = (1 - network.graph_skip_conn) * network.encoder.graph_encoders[-1](node_vec, cur_node_anchor_adj, anchor_mp=True, batch_norm=False) + \
                     network.graph_skip_conn * network.encoder.graph_encoders[-1](node_vec, init_adj, anchor_mp=False, batch_norm=False)
+
+        if self.config.get('encoder_residual', False):
+            output = output + init_node_vec
+
         output = network.compute_output(output, node_mask=node_mask)
         loss1 = self.model.criterion(output, targets)
         score = self.model.score_func(targets.cpu(), output.detach().cpu())
@@ -610,6 +622,9 @@ class ModelHandler(object):
 
             tmp_output = (1 - network.graph_skip_conn) * cur_agg_vec + \
                     network.graph_skip_conn * network.encoder.graph_encoders[-1](node_vec, init_adj, anchor_mp=False, batch_norm=False)
+
+            if self.config.get('encoder_residual', False):
+                tmp_output = tmp_output + init_node_vec
 
             tmp_output = network.compute_output(tmp_output, node_mask=node_mask)
             batch_all_outputs.append(tmp_output.unsqueeze(1))
@@ -721,6 +736,10 @@ class ModelHandler(object):
 
             # BP to update weights
             output = network.encoder.graph_encoders[-1](node_vec, cur_adj)
+
+            if self.config.get('encoder_residual', False):
+                output = output + init_node_vec
+
             output = F.log_softmax(output, dim=-1)
 
 
@@ -777,6 +796,10 @@ class ModelHandler(object):
 
             # BP to update weights
             output = network.encoder.graph_encoders[-1](node_vec, cur_adj)
+
+            if self.config.get('encoder_residual', False):
+                output = output + init_node_vec
+
             output = F.log_softmax(output, dim=-1)
             score = self.model.score_func(labels[idx], output[idx])
             loss += self.model.criterion(output[idx], labels[idx])
@@ -876,6 +899,10 @@ class ModelHandler(object):
         # Compute output via node-anchor-node message passing
         output = (1 - network.graph_skip_conn) * network.encoder.graph_encoders[-1](node_vec, cur_node_anchor_adj, anchor_mp=True, batch_norm=False) + \
                     network.graph_skip_conn * network.encoder.graph_encoders[-1](node_vec, init_adj, anchor_mp=False, batch_norm=False)
+
+        if self.config.get('encoder_residual', False):
+            output = output + init_node_vec
+
         output = F.log_softmax(output, dim=-1)
         score = self.model.score_func(labels[idx], output[idx])
         loss1 = self.model.criterion(output[idx], labels[idx])
@@ -959,6 +986,9 @@ class ModelHandler(object):
 
             output = (1 - network.graph_skip_conn) * cur_agg_vec + \
                     network.graph_skip_conn * network.encoder.graph_encoders[-1](node_vec, init_adj, anchor_mp=False, batch_norm=False)
+
+            if self.config.get('encoder_residual', False):
+                output = output + init_node_vec
 
             output = F.log_softmax(output, dim=-1)
             score = self.model.score_func(labels[idx], output[idx])
